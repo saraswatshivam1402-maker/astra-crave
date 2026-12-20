@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASTRA CRAVE - Space Food Mission</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-15px) rotate(3deg)}}
+@keyframes spinSlow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 20px #22D3EE}50%{box-shadow:0 0 50px #22D3EE}}
+.float{animation:float 3s ease-in-out infinite}
+.spin-slow{animation:spinSlow 12s linear infinite}
+.glow{animation:pulseGlow 2s infinite}
+.stars{background-image:radial-gradient(white 1px, transparent 1px);background-size:30px 30px;}
+</style>
+</head>
+<body class="bg-[#050510] text-white font-sans">
+
+<!-- SCREEN 1 : ASTRA STYLE FRONT -->
+<div id="screen1" class="min-h-screen flex flex-col justify-center items-center p-5 relative overflow-hidden stars">
+  <div class="absolute top-10 right-10 w-24 h-24 rounded-full bg-yellow-200/20 blur-xl"></div>
+  <div class="absolute bottom-20 left-5 w-32 h-32 rounded-full bg-purple-500/20 blur-2xl"></div>
+
+  <p class="text-cyan-300 tracking-[5px] text-xs font-bold">🛰️ ISRO • NASA • LIVE MISSION</p>
+  <div class="float text-[110px] my-2 drop-shadow-[0_0_30px_rgba(255,255,255,0.5)]">👨‍🚀</div>
+  <h1 class="text-6xl font-black tracking-widest text-center leading-none">ASTRA<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-pink-500">CRAVE</span></h1>
+  <p class="text-slate-300 text-center text-sm mt-3">Astronaut ko bhookh lagi hai.<br>Tum khana banaoge, tabhi Rocket udega.</p>
+
+  <div class="flex gap-2 mt-4 text-[11px]">
+    <span class="bg-white/10 px-3 py-1 rounded-full">❤️ Health 98%</span>
+    <span class="bg-white/10 px-3 py-1 rounded-full">🍔 Hunger 85%</span>
+    <span class="bg-white/10 px-3 py-1 rounded-full">🚀 Fuel 40%</span>
+  </div>
+
+  <button onclick="showScreen(2)" class="glow mt-8 bg-cyan-400 text-black px-10 py-4 rounded-full font-black text-lg active:scale-95">ENTER MISSION ➤</button>
+  <p class="text-[11px] text-slate-400 mt-3">By Kichha • Uttarakhand • Top 3 Combo App</p>
+</div>
+
+<!-- SCREEN 2 : HEALTH + CRAVE MENU -->
+<div id="screen2" class="hidden max-w-md mx-auto p-4 min-h-screen">
+  <div class="flex justify-between items-center">
+    <h2 class="font-black text-xl">👨‍🚀 Astronaut <span class="text-cyan-300">Aarav</span></h2>
+    <span class="bg-red-500 px-2 py-1 rounded-full text-xs font-bold animate-pulse">LIVE</span>
+  </div>
+
+  <!-- ASTRA Health -->
+  <div class="bg-white/10 rounded-3xl p-4 mt-4 border border-white/10">
+    <p class="text-xs text-slate-300 font-bold">ASTRA HEALTH MONITOR</p>
+    <div class="grid grid-cols-3 gap-2 mt-3 text-center">
+      <div class="bg-black/40 p-2 rounded-2xl"><p class="text-xl">❤️</p><p class="font-bold">72 bpm</p><p class="text-[10px] text-slate-400">Heart</p></div>
+      <div class="bg-black/40 p-2 rounded-2xl"><p class="text-xl">🌡️</p><p class="font-bold">98.4°F</p><p class="text-[10px] text-slate-400">Temp</p></div>
+      <div class="bg-black/40 p-2 rounded-2xl"><p class="text-xl">🫁</p><p class="font-bold">96%</p><p class="text-[10px] text-slate-400">Oxygen</p></div>
+    </div>
+    <p class="text-xs mt-2 text-yellow-300">⚠️ Warning: Astronaut ko bhookh lagi hai, jaldi khana do!</p>
+  </div>
+
+  <!-- CRAVE Menu -->
+  <h3 class="font-black text-lg mt-5">🍔 CRAVE - Space Menu Chunno</h3>
+  <div class="grid grid-cols-2 gap-3 mt-2">
+    <button onclick="selectFood('🍔','Space Burger','1200')" class="bg-white text-black rounded-3xl p-3 text-left active:scale-95 transition">
+      <div class="text-5xl text-center">🍔</div><p class="font-black mt-1">Space Burger</p><p class="text-xs text-gray-500">₹1200 • 550 Cal</p><p class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full w-fit mt-1">⭐ 4.9 Best</p>
+    </button>
+    <button onclick="selectFood('🍕','Moon Pizza','1500')" class="bg-white text-black rounded-3xl p-3 text-left active:scale-95 transition">
+      <div class="text-5xl text-center">🍕</div><p class="font-black mt-1">Moon Pizza</p><p class="text-xs text-gray-500">₹1500 • 700 Cal</p><p class="text-xs bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full w-fit mt-1">🔥 Trending</p>
+    </button>
+    <button onclick="selectFood('🍜','Mars Maggi','299')" class="bg-white text-black rounded-3xl p-3 text-left active:scale-95 transition">
+      <div class="text-5xl text-center">🍜</div><p class="font-black mt-1">Mars Maggi</p><p class="text-xs text-gray-500">₹299 • 300 Cal</p><p class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full w-fit mt-1">Desi Fav</p>
+    </button>
+    <button onclick="selectFood('🥤','Galaxy Shake','499')" class="bg-white text-black rounded-3xl p-3 text-left active:scale-95 transition">
+      <div class="text-5xl text-center">🥤</div><p class="font-black mt-1">Galaxy Shake</p><p class="text-xs text-gray-500">₹499 • 250 Cal</p><p class="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full w-fit mt-1">🆕 New</p>
+    </button>
+  </div>
+</div>
+
+<!-- SCREEN 3 : CodeReel Drawing + Launch -->
+<div id="screen3" class="hidden max-w-md mx-auto p-4 min-h-screen text-center">
+  <h2 class="font-black text-xl">✨ CodeReel - Khana Ban Raha Hai...</h2>
+  <p id="foodName" class="text-cyan-300 font-bold mt-1">Space Burger</p>
+  <div class="relative bg-white/10 rounded-3xl mt-4 overflow-hidden h-72 flex items-center justify-center border border-white/20">
+    <canvas id="drawCanvas" width="300" height="260" class="absolute inset-0"></canvas>
+    <div id="foodBig" class="text-[90px] relative z-10">🍔</div>
+  </div>
+  <p class="text-xs text-slate-300 mt-2">Fourier Epicycles se tumhara khana draw ho raha hai...<br>Jaise CodeReel me hota hai!</p>
+  <div class="w-full bg-white/10 h-2 rounded-full mt-3 overflow-hidden"><div id="progress" class="h-full bg-gradient-to-r from-cyan-400 to-pink-500 w-0 transition-all duration-100"></div></div>
+  <p id="statusText" class="text-sm mt-2 text-yellow-300">Cooking... 0%</p>
+  <button id="launchBtn" onclick="launch()" class="hidden w-full mt-4 bg-green-500 py-4 rounded-full font-black text-lg">🚀 ROCKET UDAO!</button>
+</div>
+
+<!-- SCREEN 4 : SUCCESS -->
+<div id="screen4" class="hidden min-h-screen flex flex-col justify-center items-center p-5 text-center stars">
+  <div class="text-[100px] float">🚀</div>
+  <h1 class="text-4xl font-black">MISSION<br><span class="text-green-400">SUCCESSFUL!</span></h1>
+  <p class="text-slate-300 mt-2">Astronaut ne khana kha liya.<br>Health 100% • Rocket Chand ki taraf ud gaya! 🌙</p>
+  <button onclick="location.reload()" class="mt-6 bg-white text-black px-8 py-3 rounded-full font-bold">🔁 Dobara Khelo</button>
+</div>
+
+<script>
+function showScreen(n){
+  [1,2,3,4].forEach(i=>document.getElementById('screen'+i).classList.add('hidden'));
+  document.getElementById('screen'+n).classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+let selectedEmoji='🍔';
+function selectFood(emoji,name,price){
+  selectedEmoji=emoji;
+  document.getElementById('foodBig').innerText=emoji;
+  document.getElementById('foodName').innerText=name+' • ₹'+price;
+  showScreen(3);
+  startDrawing();
+}
+function startDrawing(){
+  let p=0;
+  let bar=document.getElementById('progress');
+  let txt=document.getElementById('statusText');
+  document.getElementById('launchBtn').classList.add('hidden');
+  let canvas=document.getElementById('drawCanvas');
+  let ctx=canvas.getContext('2d');
+  let t=0;
+  let interval=setInterval(()=>{
+    p+=2; bar.style.width=p+'%'; txt.innerText='Cooking... '+p+'%';
+    // CodeReel style circles
+    ctx.clearRect(0,0,300,260);
+    ctx.strokeStyle='rgba(34,211,238,0.6)'; ctx.lineWidth=1.5;
+    for(let r=1;r<=3;r++){
+      ctx.beginPath(); ctx.arc(150,130, r*22, 0, Math.PI*2); ctx.stroke();
+    }
+    ctx.fillStyle='#F472B6';
+    let x=150+Math.cos(t)*60, y=130+Math.sin(t)*60;
+    ctx.beginPath(); ctx.arc(x,y,5,0,Math.PI*2); ctx.fill();
+    t+=0.2;
+    if(p>=100){ clearInterval(interval); txt.innerText='✅ Khana Ready Hai!'; document.getElementById('launchBtn').classList.remove('hidden'); }
+  },30);
+}
+function launch(){
+  showScreen(4);
+  // Confetti feel
+  alert('🚀 Rocket Ud Gaya! Mission Successful!');
+}
+</script>
+</body>
+</html>
